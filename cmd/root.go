@@ -118,6 +118,8 @@ var rootCmd = &cobra.Command{
 			runner.WithInitialConnWindowSize(int32(initialConnWindowSize)),
 		}
 
+		globalHeaders = append(globalHeaders, engineDescriptorOptions()...)
+
 		if maxDetails > 0 {
 			globalHeaders = append(globalHeaders, runner.WithMaxResults(maxDetails))
 		}
